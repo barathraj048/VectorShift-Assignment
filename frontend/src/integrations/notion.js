@@ -9,6 +9,7 @@ import {
 import axios from 'axios';
 
 export const NotionIntegration = ({ user, org, integrationParams, setIntegrationParams }) => {
+    console.log('Notion Integration Params:', integrationParams, "setIntegrationParams", setIntegrationParams);
     const [isConnected, setIsConnected] = useState(false);
     const [isConnecting, setIsConnecting] = useState(false);
 
@@ -20,7 +21,6 @@ export const NotionIntegration = ({ user, org, integrationParams, setIntegration
             formData.append('user_id', user);
             formData.append('org_id', org);
             const response = await axios.post(`http://localhost:8000/integrations/notion/authorize`, formData);
-            console.log(response);
             const authURL = response?.data;
 
             const newWindow = window.open(authURL, 'Notion Authorization', 'width=600, height=600');
